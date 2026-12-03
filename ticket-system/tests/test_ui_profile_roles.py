@@ -104,14 +104,13 @@ class UiProfileRolesTest(unittest.TestCase):
     def test_theme_and_time_zone(self):
         self.assertIn('document.documentElement.setAttribute("data-theme", dark ? "dark" : "light")', self.js)
         self.assertIn('matchMedia("(prefers-color-scheme: dark)")', self.js)
-        self.assertIn(":root[data-theme=dark] {", self.css)
-        dark = self.css[self.css.index(":root[data-theme=dark] {"):]
-        dark = dark[:dark.index("}")]
-        light = self.css[self.css.index(":root {"):]
-        light = light[:light.index("}")]
-        light_tokens = set(re.findall(r"(--[a-z0-9-]+):", light))
-        dark_tokens = set(re.findall(r"(--[a-z0-9-]+):", dark))
-        self.assertEqual(sorted(light_tokens - dark_tokens), [], "tokens without a dark value")
+        # colour tokens carry both values via light-dark(); data-theme pins color-scheme so they follow the profile
+        self.assertIn(":root[data-theme=dark] { color-scheme: dark; }", self.css)
+        self.assertIn(":root[data-theme=light] { color-scheme: light; }", self.css)
+        root = self.css[self.css.index(":root {"):]
+        root = root[:root.index("}")]
+        for token in ("--bg", "--ink", "--panel", "--line", "--mute", "--red", "--ok", "--amber"):
+            self.assertRegex(root, r"%s: light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\);" % token, token)
         fmt = function_body(self.js, "formatter")
         self.assertIn("opts.timeZone = tz", fmt)
         self.assertIn("new Intl.DateTimeFormat(I18N.locale(), opts)", fmt)

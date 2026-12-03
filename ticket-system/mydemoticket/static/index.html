@@ -8,32 +8,41 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#/tickets" data-i18n="app.name">MyDemoTicket</a>
-    <form class="global-search" id="global-search" role="search" hidden>
-      <input type="search" id="global-search-input" placeholder="Search tickets" aria-label="Search tickets"
-        data-i18n-placeholder="header.search_placeholder" data-i18n-aria-label="header.search_placeholder">
-    </form>
-    <div class="userbox" id="userbox" hidden>
-      <span class="tenant-box">
-        <span class="tenant-caption" id="tenant-caption" data-i18n="header.tenant">Tenant</span>
-        <span class="tenant-name" id="tenant-name" aria-describedby="tenant-caption"></span>
-        <label class="sr-only" for="tenant-switch" data-i18n="header.active_tenant">Active tenant</label>
-        <select id="tenant-switch" class="tenant-switch" hidden></select>
-      </span>
-      <a class="user-name" id="user-name" href="#/profile" data-i18n-title="header.profile_hint"></a>
-      <button type="button" class="link" id="logout" data-i18n="header.logout">Log out</button>
+    <a class="brand" href="#/tickets" data-i18n-aria-label="app.brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect x="1" y="1" width="24" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="9" r="2.5" fill="#ff5146"/><rect x="13" y="7.5" width="8" height="3" rx="1.5" fill="currentColor"/><rect x="5" y="15" width="16" height="3" rx="1.5" fill="currentColor" opacity=".6"/></svg>
+      <span data-i18n="app.brand">SOC Games · MyDemoTicket</span>
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="Main navigation" data-i18n-aria-label="nav.main" hidden>
+      <a href="#/tickets" data-nav="tickets" data-i18n="nav.tickets">Tickets</a>
+      <a class="create-only" href="#/new" data-nav="new" data-i18n="nav.new">New</a>
+      <a class="reports-only" href="#/reports" data-nav="reports" data-perm="reports.view" data-i18n="nav.reports">Reports</a>
+      <a id="nav-admin" href="#/admin/users" data-nav="admin" data-i18n="nav.administration" hidden>Administration</a>
+    </nav>
+    <div class="header-tools">
+      <form class="global-search" id="global-search" role="search" hidden>
+        <input type="search" id="global-search-input" placeholder="Search tickets" aria-label="Search tickets"
+          data-i18n-placeholder="header.search_placeholder" data-i18n-aria-label="header.search_placeholder">
+      </form>
+      <div class="userbox" id="userbox" hidden>
+        <span class="tenant-box">
+          <span class="tenant-caption" id="tenant-caption" data-i18n="header.tenant">Tenant</span>
+          <span class="tenant-name" id="tenant-name" aria-describedby="tenant-caption"></span>
+          <label class="sr-only" for="tenant-switch" data-i18n="header.active_tenant">Active tenant</label>
+          <select id="tenant-switch" class="tenant-switch" hidden></select>
+        </span>
+        <a class="user-name" id="user-name" href="#/profile" data-i18n-title="header.profile_hint"></a>
+        <button type="button" class="logout" id="logout" data-i18n="header.logout">Log out</button>
+      </div>
     </div>
   </header>
-  <div class="layout">
-    <nav class="sidebar" id="sidebar" hidden>
-      <div class="nav-section" data-i18n="nav.tickets">Tickets</div>
+  <div class="shell">
+    <nav class="tabs" id="tabs-tickets" aria-label="Ticket views" data-i18n-aria-label="nav.ticket_views" hidden>
       <a href="#/tickets" data-nav="tickets" data-i18n="nav.all_open">All open</a>
       <a href="#/tickets?mine=1" data-nav="mine" data-i18n="nav.mine">Assigned to me</a>
       <a href="#/tickets?unassigned=1" data-nav="unassigned" data-i18n="nav.unassigned">Unassigned</a>
       <a href="#/tickets?all=1" data-nav="all" data-i18n="nav.all">All tickets</a>
-      <a class="create-only" href="#/new" data-nav="new" data-i18n="nav.new">Create new</a>
-      <a class="reports-only" href="#/reports" data-nav="reports" data-perm="reports.view" data-i18n="nav.reports">Reports</a>
-      <div class="nav-section admin-only" id="nav-admin" data-i18n="nav.administration">Administration</div>
+    </nav>
+    <nav class="tabs" id="tabs-admin" aria-label="Administration" data-i18n-aria-label="nav.admin_pages" hidden>
       <a class="admin-only" href="#/admin/users" data-nav="users" data-perm="users.manage" data-i18n="nav.users">Users</a>
       <a class="admin-only" href="#/admin/roles" data-nav="roles" data-perm="roles.manage" data-i18n="nav.roles">Roles</a>
       <a class="admin-only" href="#/admin/teams" data-nav="teams" data-perm="teams.manage" data-i18n="nav.teams">Teams</a>
@@ -41,7 +50,6 @@
       <a class="admin-only" href="#/admin/webhooks" data-nav="webhooks" data-perm="webhooks.manage" data-i18n="nav.webhooks">Webhooks</a>
       <a class="admin-only" href="#/admin/audit" data-nav="audit" data-i18n="nav.audit">Audit / Splunk</a>
       <a class="admin-only" href="#/admin/pairing" data-nav="pairing" data-perm="pairing.manage" data-i18n="nav.pairing">ES + SOAR pairing</a>
-      <div class="nav-section platform-only" data-i18n="nav.platform">Platform</div>
       <a class="platform-only" href="#/admin/tenants" data-nav="tenants" data-perm="tenants.manage" data-i18n="nav.tenants">Tenants</a>
     </nav>
     <main id="main" class="content" tabindex="-1"></main>
