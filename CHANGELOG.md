@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.0 – 2026-12-03
+
+| Component | Version |
+|---|---|
+| Ticket system (`ticket-system/mydemoticket`) | 1.3.0 |
+| REST API | v1 (unchanged) |
+| Database schema | 4 (unchanged) |
+
+### Web UI
+
+- New look in the SOC Games design shared with demo_frontend and the POC portal:
+  colour tokens with `light-dark()` (the profile's theme choice still wins), dark header
+  with brand „SOC Games · MyDemoTicket“ and nav pills (Tickets, New, Reports,
+  Administration), sub-pages as tab rows with a red underline, white panels on grey,
+  red primary buttons, no external fonts.
+- The left sidebar is gone; ticket views and admin pages are tabs, filtered by the same
+  permissions as before. `aria-current="page"` marks the active pill and tab.
+
 ## 1.2.0 – 2026-11-25
 
 | Component | Version |
