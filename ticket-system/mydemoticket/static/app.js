@@ -342,18 +342,22 @@
 
   function setChrome(loggedIn) {
     I18N.applyDom(document);
-    document.getElementById("sidebar").hidden = !loggedIn;
+    document.getElementById("mainnav").hidden = !loggedIn;
     document.getElementById("userbox").hidden = !loggedIn;
     document.getElementById("global-search").hidden = !loggedIn;
+    if (!loggedIn) showTabs("");
     function each(selector, fn) { Array.prototype.forEach.call(document.querySelectorAll(selector), fn); }
     // data-perm wins; .admin-only / .platform-only without it stay role based
     each(".admin-only", function (el) { el.hidden = !(loggedIn && isAdmin()); });
     each(".platform-only", function (el) { el.hidden = !(loggedIn && isPlatform()); });
     each(".create-only", function (el) { el.hidden = !(loggedIn && canCreate()); });
     each("[data-perm]", function (el) { el.hidden = !(loggedIn && can(el.getAttribute("data-perm"))); });
-    var anyAdmin = false;
-    each(".sidebar a.admin-only", function (el) { if (!el.hidden) anyAdmin = true; });
-    document.getElementById("nav-admin").hidden = !anyAdmin;
+    // the "Administration" pill leads to the first admin page this user may open; without one it is hidden
+    var firstAdmin = null;
+    each("#tabs-admin a", function (el) { if (!el.hidden && !firstAdmin) firstAdmin = el; });
+    var adminPill = document.getElementById("nav-admin");
+    adminPill.hidden = !firstAdmin;
+    if (firstAdmin) adminPill.setAttribute("href", firstAdmin.getAttribute("href"));
     if (loggedIn) {
       document.getElementById("user-name").textContent =
         session.me.display_name + " (" + roleLabel(session.me.role) + ")";
@@ -508,11 +512,40 @@
       else if (r.params.all) nav = "all";
       viewList(r.params, r.raw);
     }
-    Array.prototype.forEach.call(document.querySelectorAll(".sidebar a"), function (a) {
-      a.classList.toggle("active", a.getAttribute("data-nav") === nav);
-    });
+    markNav(nav, r.path);
   }
   window.addEventListener("hashchange", route);
+
+  // Section of the header pills (and the tab row shown under the header) for a page.
+  var TICKET_VIEWS = ["tickets", "mine", "unassigned", "all"];
+  function sectionOf(nav, path) {
+    if (TICKET_VIEWS.indexOf(nav) >= 0 || /^\/tickets\/./.test(path)) return "tickets";
+    if (nav === "new" || nav === "reports") return nav;
+    if (nav && path.indexOf("/admin/") === 0) return "admin";
+    return "";
+  }
+
+  function showTabs(section) {
+    document.getElementById("tabs-tickets").hidden = section !== "tickets";
+    document.getElementById("tabs-admin").hidden = section !== "admin";
+  }
+
+  // Marks the active pill and tab with aria-current="page" (styled through that attribute).
+  function markNav(nav, path) {
+    var section = sectionOf(nav, path);
+    showTabs(section);
+    function mark(selector, current) {
+      Array.prototype.forEach.call(document.querySelectorAll(selector), function (a) {
+        if (a.getAttribute("data-nav") === current) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    mark("#mainnav a", section);
+    mark(".tabs a", nav);
+    var userLink = document.getElementById("user-name");
+    if (path === "/profile") userLink.setAttribute("aria-current", "page");
+    else userLink.removeAttribute("aria-current");
+  }
 
   // ------------------------------------------------------------ ticket list
   var NONE = "-"; // filter / bulk value for "not set" (unassigned), see docs/api.md

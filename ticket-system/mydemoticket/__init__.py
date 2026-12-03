@@ -3,4 +3,4 @@
 Pure Python standard library, no third-party dependencies.
 """
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
